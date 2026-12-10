@@ -164,6 +164,12 @@ export default defineConfig((env) => ({
             output: {
                 entryFileNames: `assets/compiled/js/[name].js`,
                 chunkFileNames: `assets/compiled/js/[name].js`,
+                // Name the shared chunks of the store pages instead of letting
+                // Rollup pick a module name (it would emit "url-state.js")
+                manualChunks(id) {
+                    if (id.includes('node_modules/apexcharts')) return 'vendor-apexcharts'
+                    if (/src\/assets\/js\/(api|lib|components|layout)\//.test(id)) return 'store-core'
+                },
 
                 assetFileNames: (a) => {
                     const extname = a.name.split('.')[1]
