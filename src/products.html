@@ -1,0 +1,58 @@
+{% set title = 'Products' %}
+{% set filename = 'products.html' %}
+{% set pageScript = 'products.js' %}
+
+{% extends 'src/layouts/store.html' %}
+
+{% block page %}
+<div class="page-heading store-heading">
+    <div>
+        <h3 class="page-title">Products</h3>
+        <p class="page-subtitle" data-products-summary>&nbsp;</p>
+    </div>
+    <div class="heading-actions">
+        <div class="btn-group" role="radiogroup" aria-label="Layout">
+            <input type="radio" class="btn-check" name="view" id="view-grid" value="grid" autocomplete="off">
+            <label class="btn btn-outline-secondary" for="view-grid" title="Grid"><i class="bi bi-grid-3x2-gap" aria-hidden="true"></i><span class="visually-hidden">Grid view</span></label>
+            <input type="radio" class="btn-check" name="view" id="view-list" value="list" autocomplete="off">
+            <label class="btn btn-outline-secondary" for="view-list" title="List"><i class="bi bi-list-ul" aria-hidden="true"></i><span class="visually-hidden">List view</span></label>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="product-toolbar">
+        <div class="input-group product-search">
+            <span class="input-group-text bg-transparent"><i class="bi bi-search" aria-hidden="true"></i></span>
+            <input type="search" class="form-control" name="q" placeholder="Name, SKU or origin" aria-label="Search products" autocomplete="off" data-product-search>
+        </div>
+        <select class="form-select" aria-label="Stock level" data-stock-filter>
+            <option value="all">Any stock level</option>
+            <option value="ok">In stock</option>
+            <option value="low">Low stock</option>
+            <option value="out">Out of stock</option>
+        </select>
+        <select class="form-select" aria-label="Sort products" data-sort>
+            <option value="popular">Best selling (30 days)</option>
+            <option value="revenue">Highest revenue (30 days)</option>
+            <option value="stock-asc">Lowest stock first</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="name">Name, A to Z</option>
+        </select>
+    </div>
+
+    <div class="chip-row" role="radiogroup" aria-label="Category" data-category-chips></div>
+
+    <section data-widget="products" aria-label="Product list">
+        <div data-widget-body></div>
+    </section>
+</div>
+
+<!-- Product detail -->
+<div class="modal fade product-modal" id="product-modal" tabindex="-1" aria-labelledby="product-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content" data-product-detail></div>
+    </div>
+</div>
+{% endblock %}
