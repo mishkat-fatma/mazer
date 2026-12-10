@@ -32,8 +32,8 @@ const COLUMNS = [
   { key: 'placedAt', label: 'Placed', sort: 'placedAt' },
   { key: 'customer', label: 'Customer', sort: 'customer' },
   { key: 'channel', label: 'Channel' },
-  { key: 'items', label: 'Items', sort: 'items', align: 'end' },
-  { key: 'payment', label: 'Payment' },
+  { key: 'items', label: 'Items', sort: 'items', align: 'end', wide: true },
+  { key: 'payment', label: 'Payment', wide: true },
   { key: 'status', label: 'Status', sort: 'status' },
   { key: 'total', label: 'Total', sort: 'total', align: 'end' },
 ]
@@ -41,8 +41,11 @@ const COLUMNS = [
 // ---------------------------------------------------------------------------
 // List
 // ---------------------------------------------------------------------------
+// Columns marked `wide` only show from the lg breakpoint (992px) up
+const WIDE = 'd-none d-lg-table-cell'
+
 function sortHeader(col, s) {
-  const align = col.align === 'end' ? 'text-end' : ''
+  const align = `${col.align === 'end' ? 'text-end' : ''} ${col.wide ? WIDE : ''}`
   if (!col.sort) return html`<th scope="col" class="${align}">${col.label}</th>`
   const active = s.sort === col.sort
   const ariaSort = active ? (s.dir === 'asc' ? 'ascending' : 'descending') : 'none'
@@ -72,8 +75,8 @@ function renderTable(data, s) {
               <span class="small text-muted">${o.customer.city}${o.customer.type === 'business' ? ', business' : ''}</span>
             </td>
             <td data-label="Channel">${channelLabel(o.channel)}</td>
-            <td data-label="Items" class="text-end num">${o.items}</td>
-            <td data-label="Payment">${o.payment}</td>
+            <td data-label="Items" class="text-end num ${WIDE}">${o.items}</td>
+            <td data-label="Payment" class="${WIDE}">${o.payment}</td>
             <td data-label="Status">${orderStatusBadge(o.status)}</td>
             <td data-label="Total" class="text-end num fw-semibold">${fmt.currency(o.total)}</td>
           </tr>`,

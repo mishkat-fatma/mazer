@@ -1026,6 +1026,10 @@ html:root body {
     .input-group-text {
       background: transparent;
     }
+
+    [data-reset] {
+      white-space: nowrap;
+    }
   }
 
   .results-bar {
