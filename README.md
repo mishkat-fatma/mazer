@@ -2,6 +2,8 @@
 
 A store admin for **Leafline Tea Co.**, a fictional Indian direct-to-consumer tea brand, built by adapting the open-source [Mazer](https://github.com/zuramai/mazer) Bootstrap 5 admin template (v2.3.1, MIT).
 
+**Live demo:** https://mishkat-fatma.github.io/mazer/ (served from the `gh-pages` branch, using the static `data.json` source)
+
 Every number on the Overview, Orders and Products pages comes from data: either a sample `data.json` queried in the browser, or a set of REST endpoints served by a Vite mock API. You can switch between the two from the top bar without changing any UI code.
 
 ![Store overview, light theme](docs/screenshots/overview-light.png)
@@ -51,7 +53,7 @@ yarn data             # regenerate src/data/data.json (deterministic)
 
 Open `http://localhost:5173/index.html` after `yarn dev`.
 
-**Live demo (GitHub Pages):** the repo includes `.github/workflows/deploy-pages.yml`. Enable it once under *Settings > Pages > Source: GitHub Actions* and every push to `main` publishes the site at `https://mishkat-fatma.github.io/mazer/`. Pages has no server, so the demo uses the static `data.json` source; the REST source needs `yarn dev` or `yarn preview`.
+**Deployment:** the live demo is the contents of `dist/` on the `gh-pages` branch, served by GitHub Pages (*Settings > Pages > Deploy from a branch > gh-pages*). `.github/workflows/deploy-pages.yml` rebuilds and republishes it on every push to `main` once Actions are enabled for the repository. Pages has no server, so the demo uses the static `data.json` source; the REST source needs `yarn dev` or `yarn preview`.
 
 > **npm users:** upstream Mazer pins `vite@5.0.2` alongside `vite-plugin-static-copy@0.13`, whose peer range stops at Vite 4, so a plain `npm install` fails with `ERESOLVE`. Use Yarn (the repo ships a Yarn lockfile) or `npm install --legacy-peer-deps`.
 

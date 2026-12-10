@@ -1,6 +1,7 @@
-# Builds the site and publishes dist/ to GitHub Pages on every push to main.
-# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
-# The static data source (data/data.json) needs no server, so Pages can host it.
+# Builds the site and publishes dist/ to the gh-pages branch on every push
+# to main. GitHub Pages serves that branch (Settings > Pages > Deploy from a
+# branch > gh-pages, / (root)). Forks have Actions off by default: enable them
+# once in the Actions tab for automatic deploys.
 name: Deploy to GitHub Pages
 
 on:
@@ -9,16 +10,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,17 +27,11 @@ jobs:
           cache: yarn
       - run: yarn install --frozen-lockfile
       - run: yarn test
-      - run: npx vite build
-      - uses: actions/upload-pages-artifact@v3
+      - run: yarn build
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          # Adds .nojekyll so files starting with "_" in bundled libraries are served
+          enable_jekyll: false
+          commit_message: "Deploy site built from ${{ github.sha }}"
