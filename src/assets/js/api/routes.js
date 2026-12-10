@@ -171,10 +171,13 @@ function getSummary(db, _params, query) {
   const w = windowFor(db, days)
   const curr = totals(salesRows(db, w.from, w.to))
   const prev = totals(salesRows(db, w.previous.from, w.previous.to))
-  const sparkBuckets = bucketize(salesRows(db, w.from, w.to), days > 30 ? 7 : 1).map((b) => totals(b.rows))
+  const sparkSize = days > 30 ? 7 : 1
+  const sparkRanges = bucketize(salesRows(db, w.from, w.to), sparkSize)
+  const sparkBuckets = sparkRanges.map((b) => totals(b.rows))
   return {
     range: query.range || '30d',
     ...w,
+    spark: { bucket: sparkSize === 1 ? 'day' : 'week', starts: sparkRanges.map((b) => b.start) },
     kpis: KPI_DEFS.map((k) => ({
       id: k.id,
       label: k.label,
