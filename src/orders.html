@@ -1,0 +1,77 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+{% set pageScript = 'orders.js' %}
+
+{% extends 'src/layouts/store.html' %}
+
+{% block page %}
+<div class="page-heading store-heading">
+    <div>
+        <h3 class="page-title">Orders</h3>
+        <p class="page-subtitle" data-orders-summary>&nbsp;</p>
+    </div>
+    <div class="heading-actions">
+        <button type="button" class="btn btn-primary" data-export aria-label="Export filtered orders as CSV" title="Download the filtered orders as CSV">
+            <i class="bi bi-download" aria-hidden="true"></i><span class="d-none d-sm-inline ms-2">Export CSV</span>
+        </button>
+    </div>
+</div>
+
+<div class="page-content">
+    <section class="card" data-widget="orders" aria-labelledby="orders-heading">
+        <h2 id="orders-heading" class="visually-hidden">Order list</h2>
+        <div class="card-body">
+            <nav aria-label="Filter by status">
+                <ul class="nav status-tabs" data-status-tabs></ul>
+            </nav>
+
+            <form class="filter-bar" role="search" data-filters>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                    <input type="search" class="form-control" name="q" placeholder="Order ID, customer or city" aria-label="Search orders" autocomplete="off">
+                </div>
+                <select class="form-select" name="channel" aria-label="Channel">
+                    <option value="all">All channels</option>
+                </select>
+                <select class="form-select" name="range" aria-label="Order date">
+                    <option value="all">Any date</option>
+                    <option value="7d">Last 7 days</option>
+                    <option value="30d">Last 30 days</option>
+                    <option value="90d">Last 90 days</option>
+                    <option value="12m">Last 12 months</option>
+                </select>
+                <button type="button" class="btn btn-outline-secondary" data-reset>Clear filters</button>
+            </form>
+
+            <div data-widget-body></div>
+
+            <div class="results-bar">
+                <span data-results-label aria-live="polite">&nbsp;</span>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <label class="d-flex align-items-center gap-2 mb-0">
+                        <span>Rows</span>
+                        <select class="form-select form-select-sm" name="pageSize" data-page-size>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </label>
+                    <div data-pagination></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Order detail drawer -->
+<div class="offcanvas offcanvas-end order-drawer" tabindex="-1" id="order-drawer" aria-labelledby="order-drawer-title">
+    <div class="offcanvas-header align-items-start">
+        <div>
+            <h2 class="offcanvas-title h4 mb-1" id="order-drawer-title">Order</h2>
+            <p class="small text-muted mb-0" data-drawer-subtitle>&nbsp;</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close order details"></button>
+    </div>
+    <div class="offcanvas-body" data-drawer-body></div>
+</div>
+{% endblock %}
