@@ -11,7 +11,8 @@
     "prettify": "prettier --write 'dist/*.html'",
     "zip": "bestzip template.zip dist/*",
     "preview": "vite preview",
-    "data": "node scripts/generate-data.mjs"
+    "data": "node scripts/generate-data.mjs",
+    "test": "node --test tests/api.test.mjs"
   },
   "author": "zuramai",
   "license": "MIT",
