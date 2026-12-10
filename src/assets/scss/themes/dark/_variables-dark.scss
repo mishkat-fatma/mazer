@@ -15,7 +15,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #0e7a55
     ),
     secondary: (
         text-color: #383d41,
@@ -110,9 +110,9 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 // scss-docs-end sass-dark-mode-vars
 
 
-$sidebar-bg:                #1e1e2d;
-$sidebar-link-color:        #9899ac;
-$sidebar-link-hover-bg:         #282839;
+$sidebar-bg:                #17201c;
+$sidebar-link-color:        #93a39c;
+$sidebar-link-hover-bg:         #212d28;
 $sidebar-link-hover-color:      #fff;
 $sidebar-submenu-color:         $sidebar-link-color;
 $sidebar-submenu-hover-color:   $white;
@@ -120,30 +120,30 @@ $sidebar-submenu-hover-color:   $white;
 $card-box-shadow:                   -8px 12px 18px 0 rgba(25,42,70,.13);
 
 // Body
-$body-bg:                   #151521;
-$body-color:                #c2c2d9;
+$body-bg:                   #101614;
+$body-color:                #c3cfca;
 
 // Pages
-$page-auth-bg:          #151521;
-$page-auth-right-bg:    linear-gradient(90deg, #151521, #151521) !default;
+$page-auth-bg:          #101614;
+$page-auth-right-bg:    linear-gradient(90deg, #101614, #101614) !default;
 $page-error-bg:         $body-bg;
 
 
-$link-color:                              $primary;
+$link-color:                              tint-color($primary, 35%); // lighter primary keeps links legible on dark surfaces
 $link-shade-percentage:                   -20%;
 $link-hover-color:                        shift-color($link-color, $link-shade-percentage);
 
-$component-active-color:      #9899ac;
+$component-active-color:      #93a39c;
 $component-active-bg:         $primary;
 
 $headings-color:              #fff;
-$text-muted:                  #7c8db5;
+$text-muted:                  #85988f;
 $mark-bg:                     #fcf8e3;
 
 $table-color:                 $body-color;
 $table-border-color:          rgb(63, 63, 63);
 $table-striped-bg:            rgba(170, 168, 168, 0.05);
-$table-striped-color:            #c2c2d9;
+$table-striped-color:            #c3cfca;
 $table-active-bg:             rgba($black, $table-active-bg-factor);
 $table-hover-color:           $white;
 $table-hover-bg:              rgba($white, $table-hover-bg-factor);
@@ -167,24 +167,24 @@ $btn-link-disabled-color:     $gray-600;
 $divider-bg:    $gray-800;
 $divider-text-bg: $body-bg;
 
-$input-bg:                              #1b1b29;
+$input-bg:                              #18211d;
 $input-btn-focus-color                  : $primary;
-$input-disabled-bg:                     #40404d;
+$input-disabled-bg:                     #3a4641;
 $input-disabled-border-color:           null !default;
 $input-placeholder-color:               $gray-500;
 $input-plaintext-color:                 $body-color;
 $input-color:                           $body-color;
-$input-border-color:                    #35354f;
+$input-border-color:                    #2e3b35;
 
 $input-focus-bg:                        $input-bg ;
-$input-focus-border-color:              #4b4b68;
+$input-focus-border-color:              #3f4f48;
 $input-focus-color:                     $input-color;
 
-$input-group-addon-color:               #526e8a ;
+$input-group-addon-color:               #4f6b5f ;
 $input-group-addon-bg:                  lighten($input-bg, 5%);
 $input-group-addon-border-color:        $input-border-color;
 
-$form-check-input-bg:               #20202d;
+$form-check-input-bg:               #1a2420;
 $form-check-input-border:           3px solid #393b42;
 $form-label-color:                  $body-color;
 $form-switch-color:                 $component-active-color;
@@ -205,8 +205,8 @@ $nav-tabs-link-active-bg:           rgba(44, 44, 58, 0.85);
 $nav-tabs-link-active-border-color: $gray-300 $gray-300 $nav-tabs-link-active-bg;
 
 
-$dropdown-color:                    #92929F;
-$dropdown-bg:                       #2d2d40;
+$dropdown-color:                    #8f9c96;
+$dropdown-bg:                       #26332d;
 $dropdown-border-color:             rgba($black, .15);
 $dropdown-divider-bg:               rgb(189, 199, 209);
 $dropdown-box-shadow:               1px 4px 15px #f4f5f9;
@@ -222,11 +222,11 @@ $dropdown-dark-link-hover-bg:       rgba($white, .15);
 $dropdown-dark-link-disabled-color: $gray-500;
 $dropdown-dark-header-color:        $gray-500;
 
-$pagination-color:                  #92929F;
+$pagination-color:                  #8f9c96;
 $pagination-border-color:           transparent;
 $pagination-bg:                     $body-bg;
 $pagination-border-color:           $body-bg;
-$pagination-focus-bg:               #212E48;
+$pagination-focus-bg:               #1e2c26;
 $pagination-hover-color:            $white;
 $pagination-hover-bg:               tint-color($body-bg, 5%);
 $pagination-hover-border-color:     $body-bg;
@@ -235,12 +235,12 @@ $pagination-disabled-color:         $gray-600;
 $pagination-disabled-bg:            $black;
 $pagination-disabled-border-color:  $black;
 $pagination-active-color:           $component-active-color !default;
-$pagination-active-bg:              #3699FF !default;
-$pagination-active-border-color:    #3699FF !default;
+$pagination-active-bg:              #2fae80 !default;
+$pagination-active-border-color:    #2fae80 !default;
 
 $card-border-color:                 rgba($black, .125);
-$card-bg:                           #1e1e2d;
-$card-cap-bg:                       #1e1e2d;
+$card-bg:                           #17201c;
+$card-cap-bg:                       #17201c;
 
 $accordion-color:                         $body-color;
 $accordion-bg:                            transparent;
@@ -257,6 +257,11 @@ $badge-color:                       $white;
 $border-color:                      $gray-600;
 
 $modal-content-bg:                  $card-bg;
+
+// Offcanvas inherited $white from the light build, leaving drawers white in
+// dark mode. Point it at the dark modal surface instead.
+$offcanvas-bg-color:                $modal-content-bg;
+$offcanvas-color:                   $body-color;
 $modal-content-border-color:        rgba($black, .2);
 $modal-backdrop-bg:                 $black;
 $modal-header-border-color:         $border-color;
@@ -266,13 +271,13 @@ $progress-bar-color:                $white;
 $progress-bar-bg:                   $primary;
 
 
-$list-group-color:                  #afb0be !default;
+$list-group-color:                  #aab5b0 !default;
 $list-group-action-hover-color:     $list-group-color;
-$list-group-bg:                     #151521;
+$list-group-bg:                     #101614;
 $list-group-hover-bg:               #101113;
 $list-group-border-color:           rgba($black, .125);
 $list-group-active-color:           $white;
-$list-group-active-bg:              #435ebe;
+$list-group-active-bg:              #0e7a55;
 $list-group-active-border-color:    $list-group-active-bg;
 $list-group-disabled-color:         $black;
 $list-group-action-color:           $gray-700;
@@ -295,7 +300,7 @@ $toast-color:                       $body-color ;
 $toast-background-color:            rgba(44, 46, 66, .85) ;
 $toast-border-color:                rgba(0, 0, 0, .1);
 $toast-header-color:                $white;
-$toast-header-background-color:     #35354d;
+$toast-header-background-color:     #2e3b35;
 
 
 
@@ -306,12 +311,12 @@ $kbd-bg:                            $gray-900;
 $pre-color:                         null;
 
 // Layout Horizontal
-$horizontal-header-bg: #171722;
-$horizontal-navbar-bg: #22223c;
-$horizontal-submenu-bg: #191926;
-$horizontal-submenu-link-color: #9899ac;
-$horizontal-submenu-link-hover-bg: #1b1b28;
-$horizontal-submenu-link-hover-color: #187de4;
+$horizontal-header-bg: #141b18;
+$horizontal-navbar-bg: #1d2924;
+$horizontal-submenu-bg: #161e1a;
+$horizontal-submenu-link-color: #93a39c;
+$horizontal-submenu-link-hover-bg: #18211d;
+$horizontal-submenu-link-hover-color: #0e7a55;
 $horizontal-submenu-shadow-color: rgba(27, 27, 27, 0.1);
 
 // External library
@@ -328,5 +333,5 @@ $choices-highlight-bg:      lighten($card-bg, 5%);
 // Sweetalert
 $swal-popup-bg:                 $sidebar-bg;
 $swal-popup-color:              $white;
-$swal-confirm-button-bg:        #3699ff;
-$swal-confirm-button-bg-hover:  #187de4;
+$swal-confirm-button-bg:        #2fae80;
+$swal-confirm-button-bg-hover:  #0e7a55;

@@ -1,0 +1,101 @@
+// ---------------------------------------------------------------------------
+// Leafline brand layer
+//
+// Imported at the top of _variables.scss, before Mazer's own values. Mazer
+// declares nearly every variable with `!default`, so anything set here wins
+// and flows into Bootstrap, Mazer components and the original UI-kit pages.
+// The dark theme re-uses these through themes/dark/app-dark.scss.
+// ---------------------------------------------------------------------------
+
+// Core palette
+$leaf:       #0e7a55; // primary: buttons, active nav, links, charts slot 1
+$leaf-deep:  #0a5a3f; // hover/pressed primary
+$leaf-wash:  #e4f1eb; // tinted surfaces (selected rows, badges)
+$saffron:    #e3a21a; // warning, attention
+$chili:      #cf4436; // danger, negative change
+$sky:        #3b74d1; // info
+$sprout:     #2a9a59; // success (lighter and warmer than primary)
+$mist:       #f1f5f3; // page background
+$ink:        #17322a; // headings, sidebar text
+$slate:      #56655f; // body text
+$moss:       #7d918a; // icons and secondary text
+
+// Bootstrap theme colours
+$primary: $leaf;
+$success: $sprout;
+$info:    $sky;
+$warning: $saffron;
+$danger:  $chili;
+
+// Mazer derives these from Bootstrap's blue/green/... ramps, so they are
+// re-pointed at the brand hues explicitly.
+$primary-text:            shade-color($leaf, 20%);
+$primary-text-emphasis:   shade-color($leaf, 45%);
+$primary-bg-subtle:       $leaf-wash;
+$primary-border-subtle:   tint-color($leaf, 60%);
+$success-text:            shade-color($sprout, 30%);
+$success-bg-subtle:       tint-color($sprout, 85%);
+$success-border-subtle:   tint-color($sprout, 60%);
+$info-text:               shade-color($sky, 25%);
+$info-bg-subtle:          tint-color($sky, 85%);
+$info-border-subtle:      tint-color($sky, 60%);
+$warning-text:            shade-color($saffron, 55%);
+$warning-bg-subtle:       tint-color($saffron, 82%);
+$warning-border-subtle:   tint-color($saffron, 55%);
+$danger-text:             shade-color($chili, 20%);
+$danger-bg-subtle:        tint-color($chili, 85%);
+$danger-border-subtle:    tint-color($chili, 60%);
+
+$theme-colors-light: (
+  'primary':   $leaf-wash,
+  'secondary': #e6ebe8,
+  'success':   tint-color($sprout, 85%),
+  'danger':    tint-color($chili, 85%),
+  'warning':   tint-color($saffron, 82%),
+  'info':      tint-color($sky, 85%),
+  'dark':      #e3e3e3
+);
+
+$alert-colors: (
+  primary:   (text-color: #fff, background-color: $leaf),
+  secondary: (text-color: #383d41, background-color: #e9eeeb),
+  success:   (text-color: #fff, background-color: $sprout),
+  warning:   (text-color: #3a2c05, background-color: $saffron),
+  danger:    (text-color: #fff, background-color: $chili),
+  dark:      (text-color: #fff, background-color: #2c3531),
+  light:     (text-color: #6b7a74, background-color: #f7f9f8),
+  info:      (text-color: #fff, background-color: $sky),
+);
+
+// Body & type
+$body-bg:            $mist;
+$body-color:         $slate;
+$headings-color:     $ink;
+$headings-font-weight: 600;
+$font-family-base:   "Anek Latin", system-ui, -apple-system, "Segoe UI", sans-serif;
+$link-color:         $leaf;
+$text-muted:         #5f716a; // 4.7:1 on the page background (AA)
+
+// Sidebar
+$sidebar-link-color:        $ink;
+$sidebar-link-hover-bg:     #e9f2ed;
+$sidebar-link-hover-color:  $ink;
+$sidebar-submenu-hover-color: $leaf;
+$sidebar-icon-color:        $moss;
+
+// Pages and widgets
+$page-auth-right-bg:  linear-gradient(135deg, $leaf-deep, $leaf);
+$page-error-bg:       $leaf-wash;
+$swal-confirm-button-bg-hover: $leaf-deep;
+$horizontal-submenu-link-hover-color: $leaf;
+
+// Cards: softer, flatter shadow than Mazer's default
+$card-box-shadow: 0 1px 2px rgba(23, 50, 42, .04), 0 4px 16px rgba(23, 50, 42, .05);
+
+// Dark-mode counterparts (consumed by themes/dark/*). Surfaces there are
+// retinted from Mazer's blue-violet to green-tinted neutrals.
+$primary-text-dark:          tint-color($leaf, 45%);
+$primary-bg-subtle-dark:     shade-color($leaf, 70%);
+$primary-border-subtle-dark: shade-color($leaf, 35%);
+$link-color-dark:            tint-color($leaf, 40%);
+$link-hover-color-dark:      tint-color($leaf, 60%);

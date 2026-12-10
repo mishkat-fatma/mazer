@@ -1,0 +1,37 @@
+// Leafline additions that apply to every page (store pages and the
+// original Mazer UI-kit pages). Page-specific styles live in pages/store.scss.
+
+.skip-link {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    z-index: 2000;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    background: $primary;
+    color: #fff;
+    font-weight: 600;
+}
+
+.page-region {
+    flex-grow: 1;
+
+    &:focus {
+        outline: none;
+    }
+}
+
+// Keep the sidebar wordmark in the theme's heading colour
+.sidebar-wrapper .brand-logo {
+    color: $headings-color;
+    display: inline-flex;
+
+    svg {
+        height: 30px;
+        width: auto;
+    }
+}
+
+html[data-bs-theme="dark"] .sidebar-wrapper .brand-logo {
+    color: #e8efeb;
+}
