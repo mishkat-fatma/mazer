@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Security - Leafline Admin</title>
+    
+    <meta name="description" content="Leafline Tea Co. store admin, built on the Mazer Bootstrap 5 template">
+    <meta name="theme-color" content="#0e7a55">
+    <link rel="icon" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3e%3crect%20width='32'%20height='32'%20rx='8'%20fill='%230e7a55'/%3e%3cg%20transform='translate(1.5%201.5)'%3e%3cpath%20d='M5%2025C5%2013.4%2013.4%204%2026%204c0%2012.6-9.4%2021-21%2021Z'%20fill='%23fff'/%3e%3cpath%20d='M5.6%2024.4%2019.5%2010.5'%20fill='none'%20stroke='%230e7a55'%20stroke-width='1.6'%20stroke-linecap='round'/%3e%3cpath%20d='M5%2025C2.6%2021.2%202.4%2016.6%205.4%2012.6c2.2%203.6%202.3%208.4-.4%2012.4Z'%20fill='%23bfe3cf'/%3e%3c/g%3e%3c/svg%3e" type="image/svg+xml">
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAD10lEQVRYhb2Xb0xVZRzHP8+5V663+4cLZoQthTmTIJRhuqxIAhmSzRXKdNnyhW5kZm3UC7Uo15hUm+YaknP5guUKh5LNSIeQkE2tmdISlNzcVUdhdgXuvUAI5zy9EPHey7ly/wjfV+f5/X7P+Xyf55znOecRBMhSWpRuGJLrQOQiSAIsgTVhqheJE0GDhvKld9v+875JMXK1scBkt1k/A4oBJUpoMKkgd7tjRAlba27dNbCxwGSzWY8IeH6cwH6Skh89JgrYWnNLAbDbLDsnCg4gBDn2AbYDCEtpUbpBpWUcpz2YVM2gzTUahuQ6hLjvcKNiIDk+gZkPJvKwLQ6H2cIp50V+udp+p8SgqGKtESEW3y/oVEsshXOeJu+xDBbOSMFqMvvl3z/yla8BBCLPCEyPFjx3WjIli17ixdQFGBVD0DrPQL9fW8IMI2CNFJxgc/BR/quszMhCCDFmfUePKzBkM0YKX/r4fCqXv4HDHPo+ddnVOSoWkYFNOUVsylkR0qjvyP1fH86u66PiYb/9215Yw+bcIl24JiWb66r49PjBUbmTzguomhadgXeyX2bDM0t1c5qUvFn7BZUn6+ju947K1/95TrdfyI9gSco8ShevCgrfUFvJ12ebWZ2ZTVnBa375QVXl0B+ndPsGnYFnZ6aSYHPA8PquKHw96LT7wisK16ME1H3XehpXnyd0A1bTZIqfy2dF5kIAPsx/hamW2IjgUkp2NB8KNk59A0vSMrFPNpM1K42MacmszsyOCA7wzbmfaO28Ep6BnNnpAJgnxfDWomWjbhwq/Gafhw+O7gsK1zUwxWrnEceUkfb86bMigmtSUnygghu9PeEZSLTH+d+Iu2s3VDhAWUM19e36S++eBiwxJt3CcOCfnzjM9qZvx4Sjtw/0DQ74tWMMxpDhUko+OX6A8saakOC6Bjq6/b9YDxjNIcGve7pZf3AXjZd+Dxmua+Bmr5e/e7pIjI1jkmLgvbqqe8JVTaPqTCNlx6qDbjZjGfAANt9g86XzrHoyi9a/rrHvtyZd+MDQIPtbTlDx82Hab3SEDR6W2whcA1J9o0dbz7IsfQEfH6v1g7v6PJy+cpEfLpzh+7Zf6e7vjRQMt88EV4V9S9FO4O3A5FNJs9E0ScpDj9LR8y+XXZ04u/5BShkV1E+SHcK6ZeUTCloLEPxnbnykapI5yu2zmtw9wXCQcpe3vKZNAXDHiBKgceLgNLhd8e8yMu1NbepAblq1aYg4BPPG9XAqZYXbFb+GPXsG8TsdD8taujxNUcVagciTkBTNb/uwvAKcUlKvwV5veU2bb/J/w1mRWrxC7TMAAAAASUVORK5CYII=" type="image/png">
+    
+  <link rel="stylesheet" crossorigin href="./assets/compiled/css/app.css">
+  <link rel="stylesheet" crossorigin href="./assets/compiled/css/app-dark.css">
+</head>
+
+<body>
+    <script src="assets/static/js/initTheme.js"></script>
+    <a class="visually-hidden-focusable skip-link" href="#page-content-start">Skip to main content</a>
+    <div id="app">
+        <div id="sidebar">
+            <div class="sidebar-wrapper active">
+    <div class="sidebar-header position-relative">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="logo">
+                <!-- Inline so the wordmark follows the theme's text colour (light and dark) -->
+                <a href="index.html" class="brand-logo" aria-label="Leafline, go to overview">
+                    <svg width="116" height="30" viewBox="0 0 116 30" aria-hidden="true" focusable="false">
+                        <path d="M5 25C5 13.4 13.4 4 26 4c0 12.6-9.4 21-21 21Z" fill="#0e7a55"/>
+                        <path d="M5.6 24.4 19.5 10.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M5 25C2.6 21.2 2.4 16.6 5.4 12.6c2.2 3.6 2.3 8.4-.4 12.4Z" fill="#2a9a59"/>
+                        <path transform="translate(36 21.5)" fill="currentColor" d="M3.025 0.0H1.397V-14.058H4.301V-2.431H10.383999999999999V0.0Z M17.281 0.264Q14.509 0.264 13.155999999999999 -1.012Q11.802999999999999 -2.288 11.802999999999999 -4.707999999999999V-6.116Q11.802999999999999 -8.514 13.068 -9.800999999999998Q14.333 -11.088 16.741999999999997 -11.088Q18.369999999999997 -11.088 19.459 -10.515999999999998Q20.548000000000002 -9.943999999999999 21.0925 -8.8935Q21.637 -7.843 21.637 -6.38V-5.994999999999999Q21.637 -5.598999999999999 21.5985 -5.1865Q21.56 -4.774 21.494 -4.411H14.542V-4.345Q14.542 -3.839 14.7015 -3.41Q14.860999999999999 -2.981 15.235 -2.6674999999999995Q15.608999999999998 -2.3539999999999996 16.2305 -2.178Q16.852 -2.002 17.787 -2.002Q18.799 -2.002 19.7175 -2.2275Q20.636 -2.453 21.461 -2.8379999999999996L21.219 -0.616Q20.482 -0.209 19.4865 0.02750000000000001Q18.491 0.264 17.281 0.264ZM18.985999999999997 -6.281Q18.985999999999997 -6.412999999999999 18.985999999999997 -6.545Q18.985999999999997 -7.303999999999999 18.744 -7.837499999999999Q18.502 -8.370999999999999 18.006999999999998 -8.645999999999999Q17.512 -8.921 16.741999999999997 -8.921Q15.608999999999998 -8.921 15.069999999999999 -8.294Q14.530999999999999 -7.667 14.530999999999999 -6.512V-6.281Z M29.876 0.0 29.964 -2.2439999999999998H29.854Q29.678 -1.551 29.2875 -0.9844999999999999Q28.897 -0.418 28.192999999999998 -0.08249999999999999Q27.489 0.253 26.345 0.253Q24.739 0.253 23.8975 -0.55Q23.056 -1.353 23.056 -2.8379999999999996V-3.146Q23.056 -4.718999999999999 24.024 -5.4725Q24.992 -6.226 27.093 -6.512L29.887 -6.896999999999999Q29.843 -7.832 29.315 -8.293999999999999Q28.732 -8.789 27.423000000000002 -8.789Q26.312 -8.789 25.338500000000003 -8.497499999999999Q24.365000000000002 -8.206 23.54 -7.821L23.782 -10.065Q24.266000000000002 -10.318 24.887500000000003 -10.5435Q25.509 -10.769 26.279 -10.911999999999999Q27.049 -11.055 27.94 -11.055Q29.26 -11.055 30.173000000000002 -10.741499999999998Q31.086 -10.427999999999999 31.630499999999998 -9.844999999999999Q32.175 -9.261999999999999 32.417 -8.453499999999998Q32.659 -7.645 32.659 -6.6659999999999995V0.0ZM29.898 -5.06 27.5 -4.707999999999999Q26.576 -4.587 26.1855 -4.268Q25.795 -3.949 25.795 -3.3329999999999997V-3.223Q25.795 -2.618 26.174500000000002 -2.2824999999999998Q26.554000000000002 -1.9469999999999998 27.368000000000002 -1.9469999999999998Q28.094 -1.9469999999999998 28.611 -2.178Q29.128 -2.409 29.469 -2.794Q29.755000000000003 -3.113 29.898 -3.509Z M38.764 -14.883Q39.622 -14.883 40.348 -14.739999999999998Q41.074 -14.597 41.635000000000005 -14.388L41.888000000000005 -12.276Q41.415 -12.418999999999999 40.9035 -12.5125Q40.392 -12.606 39.776 -12.606Q39.039 -12.606 38.6155 -12.440999999999999Q38.192 -12.276 38.016000000000005 -11.968Q37.84 -11.66 37.84 -11.241999999999999V-11.209Q37.84 -10.911999999999999 37.928000000000004 -10.648Q37.983000000000004 -10.472 38.06 -10.328999999999999H41.866L41.624 -8.096H38.269000000000005V0.0H35.464V-8.096H33.902V-10.328999999999999L36.300000000000004 -10.306999999999999V-10.405999999999999Q35.794000000000004 -10.648 35.44200000000001 -11.120999999999999Q35.09 -11.594 35.09 -12.298V-12.353Q35.09 -13.518999999999998 35.98650000000001 -14.200999999999999Q36.883 -14.883 38.764 -14.883Z M43.351 0.0V-14.542H46.178V0.0Z M48.686 0.0V-10.790999999999999H51.502V0.0ZM50.094 -12.067Q49.291000000000004 -12.067 48.911500000000004 -12.4465Q48.532000000000004 -12.825999999999999 48.532000000000004 -13.497V-13.552Q48.532000000000004 -14.222999999999999 48.911500000000004 -14.607999999999999Q49.291000000000004 -14.992999999999999 50.094 -14.992999999999999Q50.886 -14.992999999999999 51.271 -14.607999999999999Q51.656000000000006 -14.222999999999999 51.656000000000006 -13.552V-13.497Q51.656000000000006 -12.815 51.271 -12.440999999999999Q50.886 -12.067 50.094 -12.067Z M61.006 0.0V-6.478999999999999Q61.006 -7.161 60.8245 -7.656Q60.643 -8.151 60.225 -8.425999999999998Q59.807 -8.700999999999999 59.081 -8.700999999999999Q58.443000000000005 -8.700999999999999 57.9645 -8.469999999999999Q57.486000000000004 -8.238999999999999 57.18900000000001 -7.853999999999999Q56.93600000000001 -7.534999999999999 56.793000000000006 -7.1499999999999995V0.0H53.977000000000004V-10.790999999999999H56.793000000000006L56.694 -8.503H56.815000000000005Q56.99100000000001 -9.218 57.40350000000001 -9.79Q57.816 -10.362 58.52550000000001 -10.6975Q59.23500000000001 -11.033 60.30200000000001 -11.033Q61.545 -11.033 62.315000000000005 -10.5655Q63.08500000000001 -10.097999999999999 63.453500000000005 -9.174Q63.822 -8.25 63.822 -6.885999999999999V0.0Z M71.247 0.264Q68.47500000000001 0.264 67.12200000000001 -1.012Q65.769 -2.288 65.769 -4.707999999999999V-6.116Q65.769 -8.514 67.034 -9.800999999999998Q68.299 -11.088 70.708 -11.088Q72.336 -11.088 73.42500000000001 -10.515999999999998Q74.51400000000001 -9.943999999999999 75.05850000000001 -8.8935Q75.60300000000001 -7.843 75.60300000000001 -6.38V-5.994999999999999Q75.60300000000001 -5.598999999999999 75.56450000000001 -5.1865Q75.526 -4.774 75.46000000000001 -4.411H68.508V-4.345Q68.508 -3.839 68.66749999999999 -3.41Q68.827 -2.981 69.201 -2.6674999999999995Q69.575 -2.3539999999999996 70.1965 -2.178Q70.818 -2.002 71.753 -2.002Q72.765 -2.002 73.68350000000001 -2.2275Q74.602 -2.453 75.427 -2.8379999999999996L75.185 -0.616Q74.44800000000001 -0.209 73.45250000000001 0.02750000000000001Q72.45700000000001 0.264 71.247 0.264ZM72.952 -6.281Q72.952 -6.412999999999999 72.952 -6.545Q72.952 -7.303999999999999 72.71000000000001 -7.837499999999999Q72.468 -8.370999999999999 71.97300000000001 -8.645999999999999Q71.47800000000001 -8.921 70.708 -8.921Q69.575 -8.921 69.036 -8.294Q68.497 -7.667 68.497 -6.512V-6.281Z"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="theme-toggle d-flex gap-2  align-items-center mt-2">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"
+                    role="img" class="iconify iconify--system-uicons" width="20" height="20"
+                    preserveAspectRatio="xMidYMid meet" viewBox="0 0 21 21">
+                    <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M10.5 14.5c2.219 0 4-1.763 4-3.982a4.003 4.003 0 0 0-4-4.018c-2.219 0-4 1.781-4 4c0 2.219 1.781 4 4 4zM4.136 4.136L5.55 5.55m9.9 9.9l1.414 1.414M1.5 10.5h2m14 0h2M4.135 16.863L5.55 15.45m9.899-9.9l1.414-1.415M10.5 19.5v-2m0-14v-2"
+                            opacity=".3"></path>
+                        <g transform="translate(-210 -1)">
+                            <path d="M220.5 2.5v2m6.5.5l-1.5 1.5"></path>
+                            <circle cx="220.5" cy="11.5" r="4"></circle>
+                            <path d="m214 5l1.5 1.5m5 14v-2m6.5-.5l-1.5-1.5M214 18l1.5-1.5m-4-5h2m14 0h2"></path>
+                        </g>
+                    </g>
+                </svg>
+                <div class="form-check form-switch fs-6">
+                    <input class="form-check-input  me-0" type="checkbox" id="toggle-dark" style="cursor: pointer" aria-label="Dark mode">
+                    <label class="form-check-label"></label>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"
+                    role="img" class="iconify iconify--mdi" width="20" height="20" preserveAspectRatio="xMidYMid meet"
+                    viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3l3.19.09m3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95l2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31Z">
+                    </path>
+                </svg>
+            </div>
+            <div class="sidebar-toggler  x">
+                <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-menu">
+        <ul class="menu">
+            <li class="sidebar-title">Store</li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="index.html" class='sidebar-link'>
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Overview</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="orders.html" class='sidebar-link'>
+                    <i class="bi bi-receipt"></i>
+                    <span>Orders</span>
+                    <span class="badge sidebar-badge ms-auto" data-sidebar-badge="open-orders" hidden></span>
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="products.html" class='sidebar-link'>
+                    <i class="bi bi-box-seam-fill"></i>
+                    <span>Products</span>
+                    <span class="badge sidebar-badge ms-auto" data-sidebar-badge="low-stock" hidden></span>
+                </a>
+                
+
+            </li>
+            
+            <li class="sidebar-title">Mazer UI kit</li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-stack"></i>
+                    <span>Components</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-accordion.html" class="submenu-link">Accordion</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-alert.html" class="submenu-link">Alert</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-badge.html" class="submenu-link">Badge</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-breadcrumb.html" class="submenu-link">Breadcrumb</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-button.html" class="submenu-link">Button</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-card.html" class="submenu-link">Card</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-carousel.html" class="submenu-link">Carousel</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-collapse.html" class="submenu-link">Collapse</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-dropdown.html" class="submenu-link">Dropdown</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-list-group.html" class="submenu-link">List Group</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-modal.html" class="submenu-link">Modal</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-navs.html" class="submenu-link">Navs</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-pagination.html" class="submenu-link">Pagination</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-placeholder.html" class="submenu-link">Placeholder</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-progress.html" class="submenu-link">Progress</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-spinner.html" class="submenu-link">Spinner</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-toasts.html" class="submenu-link">Toasts</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="component-tooltip.html" class="submenu-link">Tooltip</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-collection-fill"></i>
+                    <span>Extra Components</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-avatar.html" class="submenu-link">Avatar</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-comment.html" class="submenu-link">Comment</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-divider.html" class="submenu-link">Divider</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-date-picker.html" class="submenu-link">Date Picker</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-flag.html" class="submenu-link">Flag</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-sweetalert.html" class="submenu-link">Sweet Alert</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-toastify.html" class="submenu-link">Toastify</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-rating.html" class="submenu-link">Rating</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-glightbox.html" class="submenu-link">GLightbox</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Layouts</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="layout-default.html" class="submenu-link">Default Layout</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="layout-vertical-1-column.html" class="submenu-link">1 Column</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="layout-vertical-navbar.html" class="submenu-link">Vertical Navbar</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="layout-rtl.html" class="submenu-link">RTL Layout</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="layout-horizontal.html" class="submenu-link">Horizontal Menu</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li class="sidebar-title">Forms &amp; Tables</li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-hexagon-fill"></i>
+                    <span>Form Elements</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-element-input.html" class="submenu-link">Input</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-element-input-group.html" class="submenu-link">Input Group</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-element-select.html" class="submenu-link">Select</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-element-radio.html" class="submenu-link">Radio</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-element-checkbox.html" class="submenu-link">Checkbox</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-element-textarea.html" class="submenu-link">Textarea</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="form-layout.html" class='sidebar-link'>
+                    <i class="bi bi-file-earmark-medical-fill"></i>
+                    <span>Form Layout</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-journal-check"></i>
+                    <span>Form Validation</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-validation-parsley.html" class="submenu-link">Parsley</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-pen-fill"></i>
+                    <span>Form Editor</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-quill.html" class="submenu-link">Quill</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-ckeditor.html" class="submenu-link">CKEditor</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-summernote.html" class="submenu-link">Summernote</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-tinymce.html" class="submenu-link">TinyMCE</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="table.html" class='sidebar-link'>
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Table</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-file-earmark-spreadsheet-fill"></i>
+                    <span>Datatables</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="table-datatable.html" class="submenu-link">Datatable</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="table-datatable-jquery.html" class="submenu-link">Datatable (jQuery)</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li class="sidebar-title">Extra UI</li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-pentagon-fill"></i>
+                    <span>Widgets</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-widgets-chatbox.html" class="submenu-link">Chatbox</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-widgets-pricing.html" class="submenu-link">Pricing</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-widgets-todolist.html" class="submenu-link">To-do List</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-egg-fill"></i>
+                    <span>Icons</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-icons-bootstrap-icons.html" class="submenu-link">Bootstrap Icons </a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-icons-fontawesome.html" class="submenu-link">Fontawesome</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-icons-dripicons.html" class="submenu-link">Dripicons</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-chart-chartjs.html" class="submenu-link">ChartJS</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-chart-apexcharts.html" class="submenu-link">Apexcharts</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="ui-file-uploader.html" class='sidebar-link'>
+                    <i class="bi bi-cloud-arrow-up-fill"></i>
+                    <span>File Uploader</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-map-fill"></i>
+                    <span>Maps</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-map-google-map.html" class="submenu-link">Google Map</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-map-jsvectormap.html" class="submenu-link">JS Vector Map</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-map-leaflet.html" class="submenu-link">Leaflet Map</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="ui-map-openlayers.html" class="submenu-link">OpenLayers Map</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-three-dots"></i>
+                    <span>Multi-level Menu</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  has-sub">
+                        <a href="#" class="submenu-link">First Level</a>
+                        
+                        <ul class="submenu submenu-level-2 ">
+
+                            
+                            <li class="submenu-item ">
+                                <a href="ui-multi-level-menu.html" class="submenu-link">Second Level</a>
+                            </li>
+                            
+                            <li class="submenu-item ">
+                                <a href="#" class="submenu-link">Second Level Menu</a>
+                            </li>
+                            
+
+                        </ul>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  has-sub">
+                        <a href="#" class="submenu-link">Another Menu</a>
+                        
+                        <ul class="submenu submenu-level-2 ">
+
+                            
+                            <li class="submenu-item ">
+                                <a href="#" class="submenu-link">Second Level Menu</a>
+                            </li>
+                            
+
+                        </ul>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li class="sidebar-title">Pages</li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="application-email.html" class='sidebar-link'>
+                    <i class="bi bi-envelope-fill"></i>
+                    <span>Email Application</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="application-chat.html" class='sidebar-link'>
+                    <i class="bi bi-chat-dots-fill"></i>
+                    <span>Chat Application</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="application-gallery.html" class='sidebar-link'>
+                    <i class="bi bi-image-fill"></i>
+                    <span>Photo Gallery</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="application-checkout.html" class='sidebar-link'>
+                    <i class="bi bi-basket-fill"></i>
+                    <span>Checkout Page</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item active has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-person-circle"></i>
+                    <span>Account</span>
+                    
+                </a>
+                
+                <ul class="submenu active">
+                    
+                    <li class="submenu-item  ">
+                        <a href="account-profile.html" class="submenu-link">Profile</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item active ">
+                        <a href="account-security.html" class="submenu-link">Security</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-person-badge-fill"></i>
+                    <span>Authentication</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="auth-login.html" class="submenu-link">Login</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="auth-register.html" class="submenu-link">Register</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="auth-forgot-password.html" class="submenu-link">Forgot Password</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-x-octagon-fill"></i>
+                    <span>Errors</span>
+                    
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="error-403.html" class="submenu-link">403</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="error-404.html" class="submenu-link">404</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="error-500.html" class="submenu-link">500</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+            
+            <li class="sidebar-title">Raise Support</li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="https://zuramai.github.io/mazer/docs" class='sidebar-link'>
+                    <i class="bi bi-life-preserver"></i>
+                    <span>Documentation</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="https://github.com/zuramai/mazer/blob/main/CONTRIBUTING.md" class='sidebar-link'>
+                    <i class="bi bi-puzzle"></i>
+                    <span>Contribute</span>
+                    
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="https://github.com/sponsors/zuramai" class='sidebar-link'>
+                    <i class="bi bi-cash"></i>
+                    <span>Donate</span>
+                    
+                </a>
+                
+
+            </li>
+            
+        </ul>
+    </div>
+</div>
+        </div>
+        <div id="main">
+            
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open menu">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+            
+            <div id="page-content-start" class="page-region" tabindex="-1">
+            
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Account Security</h3>
+                <p class="text-subtitle text-muted">A page where this page can change account security settings</p>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Security</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <section class="section">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Change Password</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="#" method="get">
+                            <div class="form-group my-2">
+                                <label for="current_password" class="form-label">Current Password</label>
+                                <input type="password" name="current_password" id="current_password"
+                                    class="form-control" placeholder="Enter your current password"
+                                    value="1L0V3Indonesia">
+                            </div>
+                            <div class="form-group my-2">
+                                <label for="password" class="form-label">New Password</label>
+                                <input type="password" name="password" id="password" class="form-control"
+                                    placeholder="Enter new password" value="">
+                            </div>
+                            <div class="form-group my-2">
+                                <label for="confirm_password" class="form-label">Confirm Password</label>
+                                <input type="password" name="confirm_password" id="confirm_password"
+                                    class="form-control" placeholder="Enter confirm password" value="">
+                            </div>
+
+                            <div class="form-group my-2 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Two Factor Authentication</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="#" method="get">
+                            <div class="form-group my-2">
+                                <label for="email" class="form-label">Current Email</label>
+                                <input type="email" name="email" id="email" class="form-control"
+                                    placeholder="Enter your current email" value="john.doe@example.net">
+                            </div>
+
+                            <div class="form-group my-2 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Delete Account</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="#" method="get">
+                            <p>Your account will be permanently deleted and cannot be restored, click "Touch me!" to continue</p>
+                            <div class="form-check">
+                                <div class="checkbox">
+                                    <input type="checkbox" id="iaggree" class="form-check-input">
+                                    <label for="iaggree">Touch me! If you agree to delete permanently</label>
+                                </div>
+                            </div>
+                            <div class="form-group my-2 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-danger" id="btn-delete-account" disabled>Delete</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+            </div>
+            <footer>
+    <div class="footer clearfix mb-0 text-muted">
+        <div class="float-start">
+            <p>2026 &copy; Leafline Tea Co. (fictional store, generated data)</p>
+        </div>
+        <div class="float-end">
+            <p>Built on <a href="https://github.com/zuramai/mazer" target="_blank" rel="noopener">Mazer</a> by Saugi (MIT)</p>
+        </div>
+    </div>
+</footer>
+
+        </div>
+    </div>
+    <script src="assets/static/js/components/dark.js"></script>
+    <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    
+    
+    <script src="assets/compiled/js/app.js"></script>
+    
+
+    
+<script>
+    const checkbox = document.getElementById("iaggree")
+    const buttonDeleteAccount = document.getElementById("btn-delete-account")
+    checkbox.addEventListener("change", function() {
+        const checked = checkbox.checked
+        if (checked) {
+            buttonDeleteAccount.removeAttribute("disabled")
+        } else {
+            buttonDeleteAccount.setAttribute("disabled", true)
+        }
+    })
+</script>
+
+</body>
+
+</html>
