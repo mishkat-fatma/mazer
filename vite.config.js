@@ -4,6 +4,7 @@ import path, { resolve } from 'path'
 import { fileURLToPath } from 'url';
 import nunjucks from 'vite-plugin-nunjucks'
 import { viteStaticCopy } from 'vite-plugin-static-copy';
+import mockApi from './mock-api/vite-plugin-mock-api.js'
 import sidebarItems from "./src/sidebar-items.json"
 import horizontalMenuItems from "./src/horizontal-menu-items.json"
 
@@ -30,7 +31,7 @@ const getVariables = (mode) => {
     Object.keys(files).forEach((filename) => {
         if (filename.includes('layouts')) filename = `layouts/${filename}`
         variables[filename + '.html'] = {
-            web_title: "Mazer Admin Dashboard",
+            web_title: "Leafline Admin",
             sidebarItems,
             horizontalMenuItems,
             isDev: mode === 'development'
@@ -111,11 +112,15 @@ export default defineConfig((env) => ({
     base: './',
     root,
     plugins: [
+        // Mock REST API under /api for `yarn dev` and `yarn preview`
+        mockApi({ dataFile: resolve(__dirname, 'src/data/data.json') }),
         viteStaticCopy({
             targets: [
                 { src: normalizePath(resolve(__dirname, './src/assets/static')), dest: 'assets' },
                 { src: normalizePath(resolve(__dirname, './dist/assets/compiled/fonts')), dest: 'assets/compiled/css' },
                 { src: normalizePath(resolve(__dirname, "./node_modules/bootstrap-icons/bootstrap-icons.svg")), dest: 'assets/static/images' },
+                // Sample dataset used by the static data source (dist/data/data.json)
+                { src: normalizePath(resolve(__dirname, './src/data/data.json')), dest: 'data' },
                 ...copyModules
             ],
             watch: {
