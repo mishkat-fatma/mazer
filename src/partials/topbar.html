@@ -1,0 +1,77 @@
+<header class="store-topbar mb-4" data-shell>
+    <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open menu">
+        <i class="bi bi-justify fs-3"></i>
+    </a>
+
+    <!-- Global search: submits to the Orders page, which reads ?q= -->
+    <form class="topbar-search" action="orders.html" method="get" role="search">
+        <label for="global-search" class="visually-hidden">Search orders</label>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="global-search" name="q" type="search" class="form-control" placeholder="Search orders by ID, customer or city" autocomplete="off">
+        <kbd class="d-none d-lg-inline-block" aria-hidden="true">/</kbd>
+    </form>
+
+    <div class="topbar-actions">
+        <!-- Data source switch: data.json in the browser, or the REST endpoints -->
+        <div class="dropdown">
+            <button class="btn btn-sm topbar-chip" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-source-label>
+                <i class="bi bi-database" aria-hidden="true"></i>
+                <span class="d-none d-sm-inline">Data</span>
+                <span class="visually-hidden">source</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end p-3 source-menu">
+                <p class="fw-semibold text-body-emphasis mb-1">Data source</p>
+                <p class="small text-muted mb-3">Same responses either way. Switching reloads the page.</p>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="data-source" id="source-static" value="static">
+                    <label class="form-check-label" for="source-static">
+                        <span class="d-block fw-semibold text-body-emphasis">Sample data.json</span>
+                        <span class="small text-muted">Loaded once, queried in the browser</span>
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="data-source" id="source-http" value="http">
+                    <label class="form-check-label" for="source-http">
+                        <span class="d-block fw-semibold text-body-emphasis">REST API</span>
+                        <span class="small text-muted">Requests to <code data-api-base>/api</code> (mocked by Vite)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications from /activity -->
+        <div class="dropdown">
+            <button class="btn topbar-icon-btn position-relative" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+                <i class="bi bi-bell fs-5" aria-hidden="true"></i>
+                <span class="topbar-dot" data-notification-dot hidden></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end notification-menu p-0">
+                <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                    <span class="fw-semibold text-body-emphasis">Store activity</span>
+                    <span class="small text-muted" data-notification-count></span>
+                </div>
+                <ul class="list-unstyled mb-0 notification-list" data-notification-list>
+                    <li class="px-3 py-3 text-muted small">Loading activity&hellip;</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Signed-in user from /meta -->
+        <div class="dropdown">
+            <button class="btn topbar-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="avatar-initials" data-user-initials aria-hidden="true">&nbsp;</span>
+                <span class="d-none d-md-flex flex-column text-start lh-sm">
+                    <span class="fw-semibold text-body-emphasis" data-user-name>&nbsp;</span>
+                    <span class="small text-muted" data-user-role>&nbsp;</span>
+                </span>
+                <i class="bi bi-chevron-down small text-muted d-none d-md-inline" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><span class="dropdown-item-text small text-muted" data-user-email></span></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="component-alert.html"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Mazer UI kit</a></li>
+                <li><a class="dropdown-item" href="https://github.com/mishkat-fatma/mazer#readme" target="_blank" rel="noopener"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>Project README</a></li>
+            </ul>
+        </div>
+    </div>
+</header>

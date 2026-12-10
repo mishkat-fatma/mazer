@@ -8,24 +8,31 @@
     {% block stylesfirst %}{% endblock %}
     <link rel="stylesheet" href="assets/scss/app.scss">
     <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.png" type="image/png">
+    <meta name="description" content="Leafline Tea Co. store admin, built on the Mazer Bootstrap 5 template">
+    <meta name="theme-color" content="#0e7a55">
+    <link rel="icon" href="assets/static/images/logo/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/static/images/logo/favicon.png" type="image/png">
     {% block styles %}{% endblock %}
 </head>
 
 <body>
     <script src="assets/static/js/initTheme.js"></script>
+    <a class="visually-hidden-focusable skip-link" href="#page-content-start">Skip to main content</a>
     <div id="app">
         <div id="sidebar">
             {% include "src/layouts/sidebar.html" %}
         </div>
         <div id="main">
+            {% block header %}
             <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
+                <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open menu">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
             </header>
+            {% endblock %}
+            <div id="page-content-start" class="page-region" tabindex="-1">
             {% block content %}{% endblock %}
+            </div>
             {% include '../partials/footer.html' %}
         </div>
     </div>

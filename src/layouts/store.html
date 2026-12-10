@@ -1,0 +1,27 @@
+{#
+  Layout for the Leafline store pages (Overview, Orders, Products).
+  Extends Mazer's master layout, swaps the bare burger header for the store
+  top bar and loads the page's ES module. The original UI-kit pages keep
+  using master.html directly and are unaffected.
+
+  Page templates set: title, filename, pageScript (path under assets/js/pages)
+#}
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/store.scss">
+{% block pagestyles %}{% endblock %}
+{% endblock %}
+
+{% block header %}
+{% include 'src/partials/topbar.html' %}
+{% endblock %}
+
+{% block content %}
+{% block page %}{% endblock %}
+{% include 'src/partials/toasts.html' %}
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/pages/{{ pageScript }}"></script>
+{% endblock %}
