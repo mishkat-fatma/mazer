@@ -39,12 +39,13 @@
   --lf-ink: #e8efeb;
 }
 
-// Component rules are nested under html:root (specificity 0,1,1). Mazer's dark
-// theme re-emits all of Bootstrap scoped to html[data-bs-theme="dark"], which
-// outranks plain class selectors; this prefix matches or beats it in both
-// themes, and this file loads after app-dark.css, so ties resolve here.
-// No !important needed.
-html:root {
+// Component rules are nested under `html:root body` (specificity 0,1,2).
+// Mazer's dark theme re-emits all of Bootstrap scoped to
+// html[data-bs-theme="dark"] (0,1,1), which outranks plain class selectors.
+// This prefix stays one step above it in both themes, so the result never
+// depends on stylesheet order (Vite emits this file before app.css in the
+// build). No !important needed.
+html:root body {
   // Numbers line up in columns everywhere on these pages
   .num,
   .kpi-value,
@@ -198,7 +199,7 @@ html:root {
     font-weight: 600;
     font-size: .875rem;
 
-    @at-root html:root[data-bs-theme="dark"] .avatar-initials {
+    @at-root html:root[data-bs-theme="dark"] body .avatar-initials {
       background: #1f3a2f;
       color: #bfe3cf;
     }
