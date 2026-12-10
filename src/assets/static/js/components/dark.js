@@ -15,12 +15,17 @@ function toggleDarkTheme() {
  * @param {boolean} persist 
  */
 function setTheme(theme, persist = false) {
+  // Swap rather than add, otherwise toggling leaves both "light" and "dark" on <body>
+  document.body.classList.remove(theme === 'dark' ? 'light' : 'dark')
   document.body.classList.add(theme)
   document.documentElement.setAttribute('data-bs-theme', theme)
-  
+
   if (persist) {
     localStorage.setItem(THEME_KEY, theme)
   }
+
+  // Let components that draw with JS (charts) restyle themselves
+  document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }))
 }
 
 /**
